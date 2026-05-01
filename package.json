@@ -3,7 +3,7 @@
   "displayName": "Theme Picker",
   "description": "Status-bar control to switch between a curated set of pinned color themes.",
   "version": "0.1.0",
-  "publisher": "besuns-havok",
+  "publisher": "sneftel",
   "license": "MIT",
   "repository": {
     "type": "git",
