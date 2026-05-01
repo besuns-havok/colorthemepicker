@@ -1,0 +1,93 @@
+{
+  "name": "theme-picker",
+  "displayName": "Theme Picker",
+  "description": "Status-bar control to switch between a curated set of pinned color themes.",
+  "version": "0.1.0",
+  "publisher": "besuns-havok",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/besuns-havok/colorthemepicker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/besuns-havok/colorthemepicker/issues"
+  },
+  "homepage": "https://github.com/besuns-havok/colorthemepicker#readme",
+  "keywords": [
+    "theme",
+    "color theme",
+    "status bar",
+    "switcher",
+    "picker"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "themePicker.cycle",
+        "title": "Theme Picker: Cycle to Next Pinned Theme"
+      },
+      {
+        "command": "themePicker.openPicker",
+        "title": "Theme Picker: Open Pinned Themes Picker"
+      },
+      {
+        "command": "themePicker.managePins",
+        "title": "Theme Picker: Manage Pinned Themes\u2026"
+      },
+      {
+        "command": "themePicker.pinCurrent",
+        "title": "Theme Picker: Pin Current Theme"
+      },
+      {
+        "command": "themePicker.unpinCurrent",
+        "title": "Theme Picker: Unpin Current Theme"
+      }
+    ],
+    "configuration": {
+      "title": "Theme Picker",
+      "properties": {
+        "themePicker.pinned": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Ordered list of pinned color theme labels. The order defines the cycle order."
+        },
+        "themePicker.statusBar.alignment": {
+          "type": "string",
+          "enum": ["left", "right"],
+          "default": "right",
+          "description": "Which side of the status bar the Theme Picker items appear on. Requires reload."
+        },
+        "themePicker.statusBar.priority": {
+          "type": "number",
+          "default": 100,
+          "description": "Priority of the Theme Picker status bar items (higher = further left within their alignment group). Requires reload."
+        },
+        "themePicker.includeAllThemesEntry": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a 'Pick from all themes\u2026' entry at the bottom of the pinned themes picker, which opens VS Code's built-in full theme list."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  }
+}
